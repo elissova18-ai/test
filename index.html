@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>JS Project</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+body {
+    background: #1a2a3a;
+    min-height: 100vh;
+    font-family: 'Courier New', monospace;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #0b1620 !important;
+    border-bottom: 3px solid #ff6b35;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: #ff6b35 !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    color: #e0e0e0 !important;
+    border-left: 1px solid #ff6b35;
+    padding-left: 15px !important;
+    margin-left: 10px;
+}
+
+.nav-link:hover {
+    color: #ff6b35 !important;
+}
+
+/* Заголовок */
+.hero {
+    background: #0b1620;
+    color: #ff6b35;
+    text-align: center;
+    padding: 30px;
+    margin: 40px auto;
+    max-width: 800px;
+    border-radius: 0;
+    border: 2px solid #ff6b35;
+    box-shadow: 10px 10px 0 #ff6b35;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #e0e0e0;
+    font-size: 1rem;
+}
+
+/* Карточки */
+.card {
+    border: 2px solid #ff6b35;
+    border-radius: 0;
+    transition: all 0.2s ease;
+    opacity: 0;
+    transform: translateX(-20px);
+    background: #0b1620;
+    box-shadow: 5px 5px 0 #ff6b35;
+    padding: 20px;
+}
+
+.card h4 {
+    font-size: 1.3rem;
+    color: #ff6b35;
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #a0a0a0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    border-top: 1px dashed #ff6b35;
+    border-bottom: 1px dashed #ff6b35;
+    padding: 10px 0;
+}
+
+/* Hover эффект */
+.card:hover {
+    transform: translateX(5px) translateY(-5px);
+    box-shadow: 10px 10px 0 #ff6b35;
+    background: #0f1c2a;
+}
+
+/* Кнопки */
+.btn {
+    border-radius: 0;
+    padding: 8px 20px;
+    font-weight: bold;
+    transition: all 0.1s ease;
+    border: 2px solid;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.btn-primary { 
+    background: transparent; 
+    color: #ff6b35; 
+    border-color: #ff6b35;
+}
+.btn-primary:hover { 
+    background: #ff6b35; 
+    color: #0b1620; 
+    border-color: #ff6b35;
+    transform: scale(0.98);
+}
+
+.btn-success { 
+    background: transparent; 
+    color: #4ecdc4; 
+    border-color: #4ecdc4;
+}
+.btn-success:hover { 
+    background: #4ecdc4; 
+    color: #0b1620; 
+}
+
+.btn-warning { 
+    background: transparent; 
+    color: #ffd166; 
+    border-color: #ffd166;
+}
+.btn-warning:hover { 
+    background: #ffd166; 
+    color: #0b1620; 
+}
+
+.btn-danger { 
+    background: transparent; 
+    color: #e76f51; 
+    border-color: #e76f51;
+}
+.btn-danger:hover { 
+    background: #e76f51; 
+    color: #0b1620; 
+}
+
+/* Анимации */
+@keyframes slideIn {
+    from { 
+        opacity: 0; 
+        transform: translateX(-20px);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0);
+    }
+}
+
+.show-card {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    animation: slideIn 0.3s ease forwards;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+    .card {
+        margin-bottom: 25px;
+    }
+    .nav-link {
+        border-left: none;
+        padding-left: 0 !important;
+    }
+}
+
+/* Контейнер */
+.container-custom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+hr {
+    border: 1px solid #ff6b35;
+    opacity: 0.3;
+    margin: 30px 0;
+}
+
+/* Индикаторы вместо эмодзи */
+.card-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #ff6b35;
+    margin-right: 10px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.card-number {
+    color: #ff6b35;
+    font-size: 0.8rem;
+    margin-right: 10px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container-custom">
+    <a class="navbar-brand" href="#">JS_PROJECT</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="chart_app/index.html">[Графики]</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="js_tasks/task1/index.html">[Калькулятор]</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="js_tasks/task2/index.html">[Строки]</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="test/index.html">[Тест]</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ЗАГОЛОВОК -->
+<div class="hero">
+    <h1>JavaScript Project</h1>
+    <p>Интерактивные задания и инструменты</p>
+</div>
+
+<!-- КАРТОЧКИ -->
+<div class="container-custom mt-5">
+<div class="row g-4">
+
+<div class="col-md-6">
+<div class="card">
+<div class="d-flex align-items-center">
+<span class="card-indicator"></span>
+<span class="card-number">[01]</span>
+<h4>АНАЛИЗ ДАННЫХ</h4>
+</div>
+<p>Построение графиков из CSV и JSON</p>
+<a href="chart_app/index.html" class="btn btn-primary">ЗАПУСТИТЬ</a>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card">
+<div class="d-flex align-items-center">
+<span class="card-indicator"></span>
+<span class="card-number">[02]</span>
+<h4>КАЛЬКУЛЯТОР</h4>
+</div>
+<p>Работа с числами</p>
+<a href="js_tasks/task1/index.html" class="btn btn-success">ЗАПУСТИТЬ</a>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card">
+<div class="d-flex align-items-center">
+<span class="card-indicator"></span>
+<span class="card-number">[03]</span>
+<h4>СТРОКИ</h4>
+</div>
+<p>Обработка текста</p>
+<a href="js_tasks/task2/index.html" class="btn btn-warning">ЗАПУСТИТЬ</a>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card">
+<div class="d-flex align-items-center">
+<span class="card-indicator"></span>
+<span class="card-number">[04]</span>
+<h4>ТЕСТ</h4>
+</div>
+<p>Проверка знаний</p>
+<a href="test/index.html" class="btn btn-danger">ЗАПУСТИТЬ</a>
+</div>
+</div>
+
+</div>
+
+<hr>
+
+<div class="text-center mb-4">
+    <span style="color: #ff6b35; font-size: 0.9rem;">v 2.0</span>
+</div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    const cards = document.querySelectorAll(".card");
+    
+    cards.forEach((card, index) => {
+        setTimeout(() => {
+            card.classList.add("show-card");
+        }, index * 150);
+    });
+});
+</script>
+
+</body>
+</html>

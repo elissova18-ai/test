@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Калькулятор</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* === ФОН === */
+body{
+    background: linear-gradient(145deg, #4f6d9a, #5f4b8b);
+    min-height:100vh;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* === NAVBAR === */
+.navbar{
+    background: #2c3e50 !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.navbar-brand{
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* === КАРТОЧКА === */
+.app-card{
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.app-card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+
+/* === INPUT === */
+.form-control{
+    border-radius: 30px;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 1px solid #dde0e7;
+}
+.form-control:focus{
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+    border-color: #4361ee;
+}
+
+/* === КНОПКИ === */
+.calc-btn{
+    border: none;
+    border-radius: 30px;
+    padding: 10px;
+    font-weight: 500;
+    color: white;
+    transition: 0.2s;
+    font-size: 0.95rem;
+}
+.btn-blue{ background: #4361ee; }
+.btn-green{ background: #2a9d8f; }
+.btn-red{ background: #e76f51; }
+.btn-orange{ background: #f4a261; }
+
+.calc-btn:hover{
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    opacity: 0.95;
+}
+
+/* === РЕЗУЛЬТАТ === */
+#result{
+    font-size: 24px;
+    font-weight: 500;
+    color: #2a9d8f;
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 30px;
+    animation: fade 0.3s ease;
+    border: 1px solid #e9ecef;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(8px)}
+    to{opacity:1; transform:translateY(0)}
+}
+
+/* === ЗАГОЛОВОК === */
+h3{
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.6rem;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+<div class="container">
+<span class="navbar-brand">🧮 Калькулятор</span>
+</div>
+</nav>
+
+<div class="container mt-5" style="max-width:480px">
+<div class="app-card">
+
+<h3 class="text-center mb-4">Простой калькулятор</h3>
+
+<input type="number" id="a" class="form-control mb-3" placeholder="Введите первое число">
+<input type="number" id="b" class="form-control mb-4" placeholder="Введите второе число">
+
+<div class="row g-2">
+<div class="col-6">
+<button class="calc-btn btn-blue w-100" onclick="calculate('+')">➕ Сложить</button>
+</div>
+<div class="col-6">
+<button class="calc-btn btn-green w-100" onclick="calculate('-')">➖ Вычесть</button>
+</div>
+<div class="col-6">
+<button class="calc-btn btn-orange w-100" onclick="calculate('*')">✖️ Умножить</button>
+</div>
+<div class="col-6">
+<button class="calc-btn btn-red w-100" onclick="calculate('/')">➗ Разделить</button>
+</div>
+</div>
+
+<div class="text-center mt-4" id="result"></div>
+
+</div>
+</div>
+
+<script>
+function calculate(op){
+    const a = parseFloat(document.getElementById("a").value);
+    const b = parseFloat(document.getElementById("b").value);
+
+    if(isNaN(a) || isNaN(b)){
+        alert("Пожалуйста, введите оба числа");
+        return;
+    }
+
+    let result;
+
+    switch(op){
+        case "+": result = a + b; break;
+        case "-": result = a - b; break;
+        case "*": result = a * b; break;
+        case "/":
+            if(b === 0){
+                alert("На ноль делить нельзя");
+                return;
+            }
+            result = a / b;
+            break;
+    }
+
+    document.getElementById("result").innerText =
+        "= " + result;
+}
+</script>
+
+</body>
+</html>

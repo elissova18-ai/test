@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тест по JavaScript</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* === ДРУГОЙ ФОН === */
+body{
+    background: #1a2a3a;
+    min-height: 100vh;
+    font-family: 'Courier New', monospace;
+}
+
+/* === NAVBAR === */
+.navbar{
+    background: #0b1620 !important;
+    border-bottom: 3px solid #ff6b35;
+}
+.navbar-brand{
+    color: #ff6b35 !important;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* === КАРТОЧКА === */
+.app-card{
+    background: #0b1620;
+    border: 2px solid #ff6b35;
+    border-radius: 0;
+    padding: 30px;
+    box-shadow: 10px 10px 0 #ff6b35;
+    transition: all 0.2s ease;
+}
+.app-card:hover{
+    transform: translateX(3px) translateY(-3px);
+    box-shadow: 13px 13px 0 #ff6b35;
+}
+
+/* === ВОПРОСЫ === */
+.question{
+    padding: 15px;
+    border: 1px dashed #ff6b35;
+    margin-bottom: 20px;
+}
+.question p{
+    color: #ff6b35;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-size: 1rem;
+}
+
+/* === РАДИО СТИЛЬ === */
+.form-check{
+    padding: 8px 12px;
+    border: 1px solid #3a4a5a;
+    margin: 5px 0;
+    transition: 0.1s;
+    background: #1f2f3f;
+}
+.form-check:hover{
+    background: #2a3a4a;
+    border-color: #ff6b35;
+}
+.form-check-input{
+    border-radius: 0;
+    border: 2px solid #ff6b35;
+    background: transparent;
+}
+.form-check-input:checked{
+    background-color: #ff6b35;
+    border-color: #ff6b35;
+}
+.form-check-label{
+    color: #e0e0e0;
+    font-size: 0.95rem;
+}
+
+/* === КНОПКА === */
+.btn-main{
+    border: 2px solid #ff6b35;
+    border-radius: 0;
+    padding: 12px;
+    font-weight: bold;
+    color: #ff6b35;
+    background: transparent;
+    transition: 0.1s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.btn-main:hover{
+    background: #ff6b35;
+    color: #0b1620;
+    transform: scale(0.98);
+    box-shadow: 5px 5px 0 #0b1620;
+}
+
+/* === ПРОГРЕСС === */
+.progress{
+    height: 10px;
+    border-radius: 0;
+    background: #1f2f3f;
+    border: 1px solid #3a4a5a;
+}
+.progress-bar{
+    background: #ff6b35;
+    border-radius: 0;
+    transition: width 0.3s ease;
+}
+
+/* === РЕЗУЛЬТАТ === */
+#result{
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+    color: #ff6b35;
+    animation: blink 1s infinite;
+    padding: 10px;
+    border: 1px dashed #ff6b35;
+    background: #1f2f3f;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* === ЗАГОЛОВОК === */
+h3{
+    color: #ff6b35;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #ff6b35;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+/* === НОМЕРА ВОПРОСОВ === */
+.question-number{
+    display: inline-block;
+    background: #ff6b35;
+    color: #0b1620;
+    padding: 3px 10px;
+    margin-right: 10px;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+/* === АДАПТИВ === */
+@media (max-width: 768px) {
+    .app-card{
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+<div class="container">
+<span class="navbar-brand">ТЕСТИРОВАНИЕ</span>
+</div>
+</nav>
+
+<div class="container mt-5" style="max-width:650px">
+<div class="app-card">
+
+<h3 class="text-center">JavaScript</h3>
+
+<form id="quizForm">
+
+<div class="question">
+<div class="d-flex align-items-center mb-2">
+<span class="question-number">01</span>
+<p class="mb-0">Объявление переменной</p>
+</div>
+<div class="form-check">
+<input class="form-check-input" type="radio" name="q1" value="1" id="q1_1">
+<label class="form-check-label" for="q1_1">var (правильно)</label>
+</div>
+<div class="form-check">
+<input class="form-check-input" type="radio" name="q1" value="0" id="q1_2">
+<label class="form-check-label" for="q1_2">int</label>
+</div>
+</div>
+
+<div class="question">
+<div class="d-flex align-items-center mb-2">
+<span class="question-number">02</span>
+<p class="mb-0">Строгое сравнение</p>
+</div>
+<div class="form-check">
+<input class="form-check-input" type="radio" name="q2" value="1" id="q2_1">
+<label class="form-check-label" for="q2_1">=== (правильно)</label>
+</div>
+<div class="form-check">
+<input class="form-check-input" type="radio" name="q2" value="0" id="q2_2">
+<label class="form-check-label" for="q2_2">==</label>
+</div>
+</div>
+
+<div class="question">
+<div class="d-flex align-items-center mb-2">
+<span class="question-number">03</span>
+<p class="mb-0">Вывод сообщения</p>
+</div>
+<div class="form-check">
+<input class="form-check-input" type="radio" name="q3" value="1" id="q3_1">
+<label class="form-check-label" for="q3_1">console.log() (правильно)</label>
+</div>
+<div class="form-check">
+<input class="form-check-input" type="radio" name="q3" value="0" id="q3_2">
+<label class="form-check-label" for="q3_2">print()</label>
+</div>
+</div>
+
+<div class="question">
+<div class="d-flex align-items-center mb-2">
+<span class="question-number">04</span>
+<p class="mb-0">Тип true/false</p>
+</div>
+<div class="form-check">
+<input class="form-check-input" type="radio" name="q4" value="1" id="q4_1">
+<label class="form-check-label" for="q4_1">Boolean (правильно)</label>
+</div>
+<div class="form-check">
+<input class="form-check-input" type="radio" name="q4" value="0" id="q4_2">
+<label class="form-check-label" for="q4_2">String</label>
+</div>
+</div>
+
+<div class="question">
+<div class="d-flex align-items-center mb-2">
+<span class="question-number">05</span>
+<p class="mb-0">Создание функции</p>
+</div>
+<div class="form-check">
+<input class="form-check-input" type="radio" name="q5" value="1" id="q5_1">
+<label class="form-check-label" for="q5_1">function test(){} (правильно)</label>
+</div>
+<div class="form-check">
+<input class="form-check-input" type="radio" name="q5" value="0" id="q5_2">
+<label class="form-check-label" for="q5_2">create test(){}</label>
+</div>
+</div>
+
+<div class="text-center mt-4">
+<button type="button" class="btn btn-main w-75" onclick="checkTest()">
+[ ПРОВЕРИТЬ ]
+</button>
+</div>
+
+</form>
+
+<div class="mt-4">
+<div class="progress">
+<div id="progressBar" class="progress-bar" style="width:0%"></div>
+</div>
+</div>
+
+<div class="text-center" id="result"></div>
+
+</div>
+</div>
+
+<script>
+function checkTest(){
+    let score = 0;
+    let answered = 0;
+
+    for(let i=1;i<=5;i++){
+        const answer = document.querySelector('input[name="q'+i+'"]:checked');
+        if(answer){
+            answered++;
+            if(answer.value == 1) score++;
+        }
+    }
+
+    if(answered < 5){
+        alert("ОШИБКА: ответьте на все вопросы");
+        return;
+    }
+
+    const percent = score * 20;
+    document.getElementById("progressBar").style.width = percent + "%";
+
+    let message;
+    if(score === 5) message = "МАКСИМАЛЬНЫЙ РЕЗУЛЬТАТ";
+    else if(score >= 3) message = "ХОРОШИЙ РЕЗУЛЬТАТ";
+    else message = "НУЖНО ПОВТОРИТЬ";
+
+    document.getElementById("result").innerText =
+        score + "/5 — " + message;
+}
+</script>
+
+</body>
+</html>
